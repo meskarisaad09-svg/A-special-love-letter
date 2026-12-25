@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little letter for you</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at center,#21101e 0%,#08070d 72%);color:#fff;font-family:Georgia,serif;display:grid;place-items:center;overflow:hidden}
+.wrap{width:min(92vw,520px);text-align:center;position:relative;z-index:2}
+.hint{font:12px Arial,sans-serif;letter-spacing:3px;color:#d9b6a0;text-transform:uppercase;margin-bottom:28px}
+.scene{height:270px;display:grid;place-items:center;perspective:900px}
+.envelope{position:relative;width:min(82vw,390px);height:220px;background:linear-gradient(145deg,#9b8055,#4d3b2d);border:1px solid #d5bd8c;box-shadow:0 15px 50px #0009;cursor:pointer;transition:transform .7s}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.5%,#d1b987 50%,transparent 50.7%),linear-gradient(225deg,transparent 49.5%,#d1b987 50%,transparent 50.7%);opacity:.85}
+.flap{position:absolute;inset:0;background:linear-gradient(145deg,#c1a879,#806744);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .8s;z-index:3;border-top:1px solid #e2c99a}
+.seal{position:absolute;z-index:4;top:48%;left:50%;transform:translate(-50%,-50%);font-size:27px;color:#8c2938;text-shadow:0 1px 5px #f4c7a0}
+.letter{position:absolute;z-index:2;left:6%;width:88%;height:180px;bottom:8px;background:#f2e6cf;color:#49352e;padding:25px 12px;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;transform:translateY(25px);transition:all .8s}
+.letter small{font-style:italic;color:#7c6250;margin-bottom:12px}
+.letter strong{font-size:clamp(22px,6vw,34px);font-weight:normal}
+.open .flap{transform:rotateX(180deg);z-index:1}.open .seal{opacity:0}.open .letter{opacity:1;transform:translateY(-100px);transition-delay:.35s}
+button{margin-top:12px;border:1px solid #c9a77a;background:transparent;color:#f4dfc1;padding:12px 24px;border-radius:30px;letter-spacing:1px;font-size:14px;cursor:pointer}
+.rose{display:none;margin:5px auto 0;width:150px;height:210px;position:relative;animation:appear 1.3s ease both}
+.opened .rose{display:block}
+.flower{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:100px;height:100px;filter:drop-shadow(0 0 15px #e34c6c)}
+.petal{position:absolute;width:45px;height:58px;left:28px;top:20px;border-radius:60% 60% 45% 45%;background:radial-gradient(circle at 35% 30%,#ff9aad,#b51243 70%);transform-origin:bottom center}
+.petal:nth-child(1){transform:rotate(0deg) translateY(-18px)}.petal:nth-child(2){transform:rotate(72deg) translateY(-18px)}.petal:nth-child(3){transform:rotate(144deg) translateY(-18px)}.petal:nth-child(4){transform:rotate(216deg) translateY(-18px)}.petal:nth-child(5){transform:rotate(288deg) translateY(-18px)}
+.center{position:absolute;width:37px;height:37px;left:32px;top:32px;border-radius:50%;background:radial-gradient(circle,#ffb2b9,#a50039)}
+.stem{position:absolute;top:95px;left:74px;width:4px;height:100px;background:linear-gradient(#39834d,#174b32);border-radius:4px}
+.leaf{position:absolute;top:135px;left:72px;width:43px;height:20px;background:#287347;border-radius:100% 0 100% 0;transform:rotate(-25deg)}
+.caption{color:#f3d7d7;font-size:17px;letter-spacing:1px;margin-top:10px;opacity:0;transition:opacity 1s}
+.opened .caption{opacity:1}
+@keyframes appear{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#f4c6d8 1px,transparent 1px),radial-gradient(#d8b58b 1px,transparent 1px);background-size:83px 83px,127px 127px;background-position:0 0,35px 48px;opacity:.25}
+</style>
+</head>
+<body><div class="stars"></div>
+<main class="wrap" id="app">
+<div class="hint">A little something for you</div>
+<div class="scene">
+ <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the letter">
+  <div class="letter"><small>My dear,</small><strong>I love you ❤️</strong></div>
+  <div class="flap"></div><div class="seal">♥</div>
+ </div>
+</div>
+<div class="rose" aria-hidden="true"><div class="flower"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div><div class="stem"></div><div class="leaf"></div></div>
+<div class="caption">You make my world more beautiful. ❤️</div>
+<button id="open">Open my letter</button>
+</main>
+<script>
+const app=document.getElementById('app'), env=document.getElementById('env'), btn=document.getElementById('open');
+function openLetter(){app.classList.add('open','opened');btn.textContent='A rose for you 🌹';}
+env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});btn.addEventListener('click',openLetter);
+</script>
+</body></html>
